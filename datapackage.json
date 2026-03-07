@@ -1,0 +1,136 @@
+{
+  "name": "crunchcrawl",
+  "title": "Crunchcrawl",
+  "description": "Snapshot of Crunchbase company crawl outputs, including company metadata and ZIP-level aggregates.",
+  "profile": "data-package",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Crunchbase",
+      "path": "https://www.crunchbase.com/",
+      "title": "Crunchbase"
+    }
+  ],
+  "resources": [
+    {
+      "name": "companydata",
+      "path": "companydata.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "profile": "tabular-data-resource",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "founded_year",
+            "type": "integer"
+          },
+          {
+            "name": "country_code",
+            "type": "string"
+          },
+          {
+            "name": "state_code",
+            "type": "string"
+          },
+          {
+            "name": "zip_code",
+            "type": "string"
+          },
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "address1",
+            "type": "string"
+          },
+          {
+            "name": "address2",
+            "type": "string"
+          },
+          {
+            "name": "raised_amount",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "zips-by-amount",
+      "path": "zips_by_amount.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "profile": "tabular-data-resource",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "lat",
+            "type": "number"
+          },
+          {
+            "name": "lon",
+            "type": "number"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "tooltip",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "zips-by-numbers",
+      "path": "zips_by_numbers.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "profile": "tabular-data-resource",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "lat",
+            "type": "number"
+          },
+          {
+            "name": "lon",
+            "type": "number"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "tooltip",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ],
+  "version": "0.1.0"
+}
