@@ -1,136 +1,288 @@
 {
-  "name": "crunchcrawl",
-  "title": "Crunchcrawl",
-  "description": "Snapshot of Crunchbase company crawl outputs, including company metadata and ZIP-level aggregates.",
-  "profile": "data-package",
-  "licenses": [
-    {
-      "name": "CC-BY-4.0",
-      "path": "https://creativecommons.org/licenses/by/4.0/",
-      "title": "Creative Commons Attribution 4.0 International"
-    }
-  ],
-  "sources": [
-    {
-      "name": "Crunchbase",
-      "path": "https://www.crunchbase.com/",
-      "title": "Crunchbase"
-    }
-  ],
-  "resources": [
-    {
-      "name": "companydata",
-      "path": "companydata.csv",
-      "format": "csv",
-      "mediatype": "text/csv",
-      "profile": "tabular-data-resource",
-      "encoding": "utf-8",
-      "schema": {
-        "fields": [
-          {
-            "name": "name",
-            "type": "string"
-          },
-          {
-            "name": "founded_year",
-            "type": "integer"
-          },
-          {
-            "name": "country_code",
-            "type": "string"
-          },
-          {
-            "name": "state_code",
-            "type": "string"
-          },
-          {
-            "name": "zip_code",
-            "type": "string"
-          },
-          {
-            "name": "city",
-            "type": "string"
-          },
-          {
-            "name": "address1",
-            "type": "string"
-          },
-          {
-            "name": "address2",
-            "type": "string"
-          },
-          {
-            "name": "raised_amount",
-            "type": "number"
-          }
-        ],
-        "missingValues": [
-          ""
+ "name": "crunchcrawl",
+ "title": "Crunchbase Startups Snapshot, 2010",
+ "description": "California's companies raised $57 billion, almost two-fifths of all the funding recorded, and three in five of the 29,000 companies listed were American. The data is a crawl of Crunchbase taken in August 2010: each company's name, founding year, address and total raised in US dollar funding rounds, plus totals by US ZIP code.",
+ "profile": "data-package",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Creative Commons Attribution 4.0 International"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Crunchbase",
+   "path": "https://www.crunchbase.com/",
+   "title": "Crunchbase"
+  }
+ ],
+ "resources": [
+  {
+   "name": "companydata",
+   "path": "companydata.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "founded_year",
+      "type": "integer"
+     },
+     {
+      "name": "country_code",
+      "type": "string"
+     },
+     {
+      "name": "state_code",
+      "type": "string"
+     },
+     {
+      "name": "zip_code",
+      "type": "string"
+     },
+     {
+      "name": "city",
+      "type": "string"
+     },
+     {
+      "name": "address1",
+      "type": "string"
+     },
+     {
+      "name": "address2",
+      "type": "string"
+     },
+     {
+      "name": "raised_amount",
+      "type": "number"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "zips-by-amount",
+   "path": "zips_by_amount.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "lat",
+      "type": "number"
+     },
+     {
+      "name": "lon",
+      "type": "number"
+     },
+     {
+      "name": "value",
+      "type": "number"
+     },
+     {
+      "name": "tooltip",
+      "type": "string"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "zips-by-numbers",
+   "path": "zips_by_numbers.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "lat",
+      "type": "number"
+     },
+     {
+      "name": "lon",
+      "type": "number"
+     },
+     {
+      "name": "value",
+      "type": "number"
+     },
+     {
+      "name": "tooltip",
+      "type": "string"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  }
+ ],
+ "version": "0.1.0",
+ "views": [
+  {
+   "name": "funding-by-place",
+   "title": "California's companies raised almost two-fifths of all startup funding in Crunchbase by 2010",
+   "resources": [
+    "companydata"
+   ],
+   "specType": "vega-lite",
+   "spec": {
+    "width": "container",
+    "height": 300,
+    "transform": [
+     {
+      "calculate": "datum.country_code == 'USA' ? datum.state_code : datum.country_code",
+      "as": "place_code"
+     },
+     {
+      "aggregate": [
+       {
+        "op": "sum",
+        "field": "raised_amount",
+        "as": "raised"
+       }
+      ],
+      "groupby": [
+       "place_code"
+      ]
+     },
+     {
+      "window": [
+       {
+        "op": "row_number",
+        "as": "rank"
+       }
+      ],
+      "sort": [
+       {
+        "field": "raised",
+        "order": "descending"
+       }
+      ]
+     },
+     {
+      "filter": "datum.rank <= 10"
+     },
+     {
+      "calculate": "datum.raised / 1e9",
+      "as": "billions"
+     },
+     {
+      "lookup": "place_code",
+      "from": {
+       "data": {
+        "values": [
+         {
+          "place_code": "CA",
+          "place": "California"
+         },
+         {
+          "place_code": "MA",
+          "place": "Massachusetts"
+         },
+         {
+          "place_code": "WA",
+          "place": "Washington"
+         },
+         {
+          "place_code": "NY",
+          "place": "New York"
+         },
+         {
+          "place_code": "GBR",
+          "place": "United Kingdom"
+         },
+         {
+          "place_code": "TX",
+          "place": "Texas"
+         },
+         {
+          "place_code": "CHN",
+          "place": "China"
+         },
+         {
+          "place_code": "CAN",
+          "place": "Canada"
+         },
+         {
+          "place_code": "CO",
+          "place": "Colorado"
+         },
+         {
+          "place_code": "ISR",
+          "place": "Israel"
+         },
+         {
+          "place_code": "PA",
+          "place": "Pennsylvania"
+         },
+         {
+          "place_code": "IL",
+          "place": "Illinois"
+         }
         ]
+       },
+       "key": "place_code",
+       "fields": [
+        "place"
+       ]
       }
+     },
+     {
+      "calculate": "datum.place ? datum.place : datum.place_code",
+      "as": "place"
+     }
+    ],
+    "mark": {
+     "type": "bar",
+     "color": "#111827"
     },
-    {
-      "name": "zips-by-amount",
-      "path": "zips_by_amount.csv",
-      "format": "csv",
-      "mediatype": "text/csv",
-      "profile": "tabular-data-resource",
-      "encoding": "utf-8",
-      "schema": {
-        "fields": [
-          {
-            "name": "lat",
-            "type": "number"
-          },
-          {
-            "name": "lon",
-            "type": "number"
-          },
-          {
-            "name": "value",
-            "type": "number"
-          },
-          {
-            "name": "tooltip",
-            "type": "string"
-          }
-        ],
-        "missingValues": [
-          ""
-        ]
+    "encoding": {
+     "y": {
+      "field": "place",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {
+       "title": null
       }
-    },
-    {
-      "name": "zips-by-numbers",
-      "path": "zips_by_numbers.csv",
-      "format": "csv",
-      "mediatype": "text/csv",
-      "profile": "tabular-data-resource",
-      "encoding": "utf-8",
-      "schema": {
-        "fields": [
-          {
-            "name": "lat",
-            "type": "number"
-          },
-          {
-            "name": "lon",
-            "type": "number"
-          },
-          {
-            "name": "value",
-            "type": "number"
-          },
-          {
-            "name": "tooltip",
-            "type": "string"
-          }
-        ],
-        "missingValues": [
-          ""
-        ]
+     },
+     "x": {
+      "field": "billions",
+      "type": "quantitative",
+      "axis": {
+       "title": "Funding raised, US$ billions"
       }
+     },
+     "tooltip": [
+      {
+       "field": "place",
+       "type": "nominal",
+       "title": "US state or country"
+      },
+      {
+       "field": "billions",
+       "type": "quantitative",
+       "title": "Raised (US$ billions)",
+       "format": ".1f"
+      }
+     ]
     }
-  ],
-  "version": "0.1.0"
+   }
+  }
+ ]
 }

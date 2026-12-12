@@ -3,6 +3,8 @@
 Crunchcrawl
 ~~~~~~~~~~~~~~~
 
+California's companies raised $57 billion, almost two-fifths of all the funding recorded, and three in five of the 29,000 companies listed were American. The data is a crawl of Crunchbase taken in August 2010: each company's name, founding year, address and total raised in US dollar funding rounds, plus totals by US ZIP code.
+
 This module lets you index and download the company information held in Crunchbase.
 *Before using, double-check http://www.crunchbase.com/robots.txt and the API conditions to ensure you're obeying the terms-of-service*
 
